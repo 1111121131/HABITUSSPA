@@ -1,0 +1,294 @@
+
+:root{
+  --beige-text: #E6D4BC;
+
+  --pill-left-offset: -150px;  /* POSICION HORIZONTAL PILDORA IZQUIERDA (IZQUIERDA - DERECHA) */
+  --pill-right-offset: 50px; /* POSICION HORIZONTAL PILDORA DERECHA (IZQUIERDA - DERECHA) */
+
+
+  --pill-right-title-size: 2rem; /* BASE DEL TAMAÑO */
+  --pill-left-title-size: 1.7rem; /* BASE DEL TAMAÑO */
+}
+
+.hero{
+  position: relative;
+  height: 75vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex; 
+  align-items: center;
+  z-index: 60;
+}
+
+.hero__bg{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  z-index: 0;
+  display: block;
+}
+
+.hero__overlay{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.10);
+  z-index: 5;
+}
+
+.hero__content{
+  position: relative;
+  z-index: 10;
+  
+  max-width: 65rem; /* TAMAÑO DEL ANCHO DEL BLOQUE TEXTO */
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  color: var(--beige-text);
+  text-align: left;
+}
+
+.hero__content h1{
+  margin: 0 0 0.4rem 0;
+  font-family: 'Playfair Display', serif;
+  font-size: 2.75rem;
+  line-height: 1.04;
+  font-weight: 700;
+  text-shadow: 0 1px 0 rgba(0,0,0,0.2);
+}
+
+.hero__content p{
+  margin-top: 1rem;
+  color: rgba(230,212,188,0.95);
+  max-width: 44rem;
+  font-size: 1.25rem;
+  line-height: 1.6; 
+}
+
+.hero__pills{
+  position: fixed;
+  bottom: 3rem; 
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 80rem;
+  padding: 0 1rem;
+  display: flex;
+  justify-content: center;
+  z-index: 99999; /* mantener muy arriba */
+}
+
+.pill{
+  border-radius: 9999px; /* RADIO DE LAS ESQUINAS */
+  height: 10rem;
+  display: flex;
+  align-items: center;
+  padding: 0 0.80rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+  border: 1px solid rgba(0,0,0,0.08);
+  position: relative; 
+}
+
+
+
+.pill--right{
+  background: #B69B77;
+  color: #fff;
+  /* slightly narrower so left pill appears longer */
+  flex: 0 0 30%;
+  /* move the right pill visually using transform so it doesn't affect layout of the left pill */
+  margin-left: 0; /* reset margin-based shifting */
+  transform: translateX(-3rem);
+  z-index: 1;
+}
+
+/* Ensure inner content fills the pill and text sits flush right */
+.pill--right{
+  display: flex; /* explicit */
+  justify-content: flex-end; /* push inner block to the right */
+  padding-right: 0.5rem; /* small inner inset for the pill */
+}
+
+.pill--right > div{
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.pill--left{
+  background: #4D2F10;
+  color: rgba(255,255,255,0.85);
+  /* left pill takes the remaining space and is slightly longer */
+  flex: 1 1 70%;
+  margin-left: -0.5rem; /* nudge the left pill slightly to the right */
+  transform: none;
+  z-index: 2;
+  min-width: 0; 
+}
+
+@media(min-width:768px){
+  /* tablet: keep right slightly smaller so left reads longer */
+  .pill--right{ flex: 0 0 35%; transform: translateX(-10rem); }
+  .pill--left{ flex: 1 1 65%; margin-left: -0.75rem; }
+}
+
+.pill--right .small{ display: none; }
+
+/* removed duplicate .pill--left block above to avoid conflicting width/transform rules */
+
+/* CAFE OSCURO ENCIMA DE CAFE CLARO */
+.hero__pills .pill--right .pill__title{
+  font-family: 'Playfair Display', serif;
+  font-weight: 700; 
+  font-size: var(--pill-right-title-size); 
+  margin: 0 0 0.9rem 0; 
+  color: #ffffff;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.pill--right .pill__subtitle{
+  display: block;
+  color: rgba(255,255,255,0.92);
+  /* subtitle = 50% of the pill title size */
+  font-size: calc(var(--pill-right-title-size) * 0.5);
+  margin: 0;
+}
+
+/* Smaller title variant for the right pill when using the alternate class name */
+.hero__pills .pill--right .pill_title2{
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: 1.1rem; /* slightly smaller to avoid overflow */
+  margin: 0 0 0.45rem 0;
+  color: #ffffff;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  white-space: normal;
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: right; /* RIGHT align as requested */
+  transform: none;
+  padding-right: 1.5rem; /* inset from right edge */
+  word-break: break-word;
+  max-width: calc(100% - 2rem);
+}
+
+@media(min-width:768px){
+  .hero__pills .pill--right .pill_title2{ font-size: 1.6rem; padding: 0px 10px 0px 10px; }
+}
+
+@media(min-width:1024px){
+  .hero__pills .pill--right .pill_title2{ font-size: 2rem; }
+}
+
+.pill--left .pill__subtitle{
+  display: block;
+  color: rgba(255,255,255,0.92);
+  font-size: calc(var(--pill-left-title-size) * 0.5);
+  margin: 0;
+}
+
+/* POSICION HORIZONTAL TITLE Y SUBTITLE, PILL 1 */
+.hero__pills .pill__title,
+.hero__pills .pill__subtitle{
+  transform: translateX(-0.5rem);
+}
+
+@media(min-width:768px){
+  .hero__pills .pill__title,
+  .hero__pills .pill__subtitle{
+    transform: translateX(-1rem);
+  }
+}
+
+/* Center texts inside the left pill specifically (override global translate rules) */
+.hero__pills .pill--left .pill__title,
+.hero__pills .pill--left .pill__subtitle{
+  transform: none !important; /* override earlier translateX rules */
+  text-align: center;
+  padding-left: 1rem;   /* inset so text doesn't touch pill edges */
+  padding-right: 1rem;
+}
+
+@media(min-width:768px){
+  .hero__pills .pill--left .pill__title,
+  .hero__pills .pill--left .pill__subtitle{
+    transform: none !important;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media(min-width:768px){
+  .hero__pills{ --pill-right-title-size: 3rem; }
+}
+
+/* PILL_TITLE 1*/
+.hero__pills .pill--left .pill__title{
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  font-size: var(--pill-left-title-size);
+  margin: 0 0 0.9rem 0; /* increase gap between title & subtitle */
+  color: #ffffff;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+
+.hero__pills .pill__title {
+  margin-bottom: 0.6rem; 
+}
+
+@media(min-width:768px){
+  .hero__pills .pill__title { margin-bottom: 0.9rem; }
+}
+
+@media(min-width:768px){
+  .hero__pills{ --pill-left-title-size: 2.5rem; }
+}
+
+@media(min-width:768px){
+  .hero__pills .pill--right .pill__title,
+  .hero__pills .pill--left .pill__title{
+    margin: 0 0 0.9rem 0;
+  }
+}
+
+
+@media(min-width:768px){
+  .hero__content{ padding-top: 0.75rem; }
+  .hero__content h1{ font-size: 4.25rem; }
+  .hero__content p{ font-size: 1.35rem; }
+  /* ALTO DE LAS DOS PILDORAS */
+  .pill{ height: 12rem; }
+  /* keep width controlled by flex; remove hard px widths so percentage split stays effective */
+  .pill--right{ max-width: none; }
+  .pill--left{ width: auto; }
+  .hero__pills{ bottom: 9rem; } /* POSICION VERTICAL (ARRIBA - ABAJO) */
+}
+
+@media(min-width:1024px){
+  .hero{ height: 75vh; }
+  .hero__content{ padding-left: 4rem; }
+  .hero__content h1{ font-size: 5.5rem; }
+  .hero__content p{ font-size: 1.40rem; }
+}
+
+
+@media(max-width:767px){
+  .hero__content{ text-align: center; padding-top: 2.25rem; padding-bottom: 2.25rem; }
+}
+
+
+@media (min-width: 1024px) {
+  .hero__content { transform: translateX(-35%); }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero__content { transform: translateX(-55%); }
+}

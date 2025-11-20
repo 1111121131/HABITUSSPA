@@ -1,0 +1,93 @@
+<header>
+    <!-- HERO (image spans top, nav overlays it) -->
+    <div class="site-hero h-[520px] relative overflow-hidden">
+
+        <!-- Background image layer (blurred via CSS) -->
+    <div class="site-hero-bg absolute bg-cover bg-center bg-no-repeat" style="background-image: url('{{ asset('images/hero.jpeg') }}'); top:0;right:0;bottom:0;left:0; z-index:0;"></div>
+
+        <!-- NAVBAR (moved inside hero so image starts at very top) -->
+        <div class="absolute top-0 left-0 w-full z-30 site-header-inner">
+            <div class="max-w-7xl mx-auto px-6 lg:px-8">
+                <div class="flex items-center justify-between py-6">
+                    <!-- Logo -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white font-semibold">H</div>
+                        <a href="{{ url('/') }}" class="text-xl font-semibold tracking-wider text-white">HABITUS</a>
+                    </div>
+
+                    <!-- Center nav -->
+                    <nav class="site-header-nav hidden lg:flex space-x-8 items-center">
+                        <a href="#" class="text-white/90 hover:text-white">Inicio</a>
+                        <a href="#" class="text-white/90 hover:text-white">Contacto</a>
+                        <a href="#services" class="text-white/90 hover:text-white">Servicios</a>
+                        <a href="#" class="text-white/90 hover:text-white">Sobre nosotros</a>
+                    </nav>
+
+                    <!-- Contact button -->
+                    <div class="hidden md:block">
+                        <a href="#contact" class="bg-gray-900 text-white px-4 py-2 rounded-md shadow">Contactanos</a>
+                    </div>
+
+                    <!-- Mobile menu button -->
+                    <div class="lg:hidden">
+                        <button id="mobile-menu-button" class="text-white/90 focus:outline-none">
+                            <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute inset-0 hero-overlay"></div>
+
+        <div class="relative z-20 max-w-7xl mx-auto px-6 lg:px-8 h-full flex items-center">
+            <div class="w-full md:w-3/4 lg:w-2/3 text-white">
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight">En Habitus Cambiamos Vidas</h2>
+                <p class="mt-6 text-lg md:text-xl text-white/90 max-w-2xl">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            </div>
+        </div>
+
+        <!-- bottom pills -->
+        <div class="hero-pills">
+                <div class="flex gap-4 items-end">
+                <div class="hero-pill hero-pill-left flex-1 bg-[#6b4426] text-white">
+                    <h3 class="font-semibold text-lg">Confianza, experiencia y resultados</h3>
+                    <p class="mt-2 text-sm text-white/90">Somos un equipo de profesionales con años de experiencia en el mercado inmobiliario.</p>
+                </div>
+                <div class="hero-pill hero-pill-right flex-1 bg-[#cdb49a] text-gray-900">
+                    <h3 class="font-semibold text-lg">Propiedades que marcan la diferencia</h3>
+                    <p class="mt-2 text-sm text-gray-800/90">Propiedades seleccionadas para ofrecer el mejor retorno y calidad de vida.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile menu (hidden by default) -->
+    <div id="mobile-menu" class="lg:hidden hidden px-4 pb-4 bg-neutral-900/80">
+        <a href="#" class="block py-2 text-white">Inicio</a>
+        <a href="#" class="block py-2 text-white">Contacto</a>
+        <a href="#services" class="block py-2 text-white">Servicios</a>
+    </div>
+
+    @push('scripts')
+    <script>
+        (function(){
+            const btn = document.getElementById('mobile-menu-button');
+            const menu = document.getElementById('mobile-menu');
+            if (!btn || !menu) return;
+            btn.addEventListener('click', function(){
+                menu.classList.toggle('hidden');
+            });
+        })();
+    </script>
+    @endpush
+
+
+
+
+
+    
+
+</header>
