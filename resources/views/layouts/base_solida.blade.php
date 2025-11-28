@@ -48,6 +48,20 @@
   <script src="{{ asset('js/view-transitions.js') }}" defer></script>
 </head>
 
+<!-- Hola programador!, hoy es 20/11/25, el dia de hoy ya fue subido el proyecto al hostinger, de momento esta todo funcional, respondiendo un poco a lo que queria
+    el cliente, una pagina de consultoria, el proyecto fue hecho con LARAVEL y blade (php + html), para explicarte rapido un poco lo que es el orden de este, en /public/css, tienes todo
+    lo que es el css de las vistas, ademas de el css general que esta en la carpeta de cssm. Pasando ya a las vistas en si, todas se encuentran en resources/views-->
+    
+<!-- En esa seccion tenemos lo que son las bases de las vistas, y lo que son los partials de estas bases, los vas a ver como partials_xxx, dividi en diferentes secciones las paginas para un mayor
+    orden a la hora de hacer cada una, tienes lo que es la base_solida que es la vista en la que nos encontramos ahora, si conoces de laravel ya sabras que es la hoja MADRE que extiende a todas las 
+    otras VISTAS, aqui se encuentra principalmente lo que va a ir en todas las paginas, deje lo que es el [header - content(contenido de las otras vistas) - Footer],-->
+
+<!-- La base de datos se encuentra subida al hostinger, esta se puede gestionar mediante el phpmyadmin, actualmente se encuentra completa con lo que son las solicitudes recibidas en paginas
+    , esta pagina posee un /login, el cual es administrativo, le deje unas credenciales al cliente en las cuales tienes las tuyas que tienen el nombre de admin!-->
+
+<!-- el proyecto te lo dejare subido a un github, el link sera publico para que puedas descargarlo: https://github.com/1111121131/HABITUSSPA-->
+
+<!-- Suerte programador!-->
 
 
 <body class="bg-[#f7f7fb] text-stone-900">
