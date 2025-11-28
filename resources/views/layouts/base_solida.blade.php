@@ -61,7 +61,7 @@
 
 <!-- el proyecto te lo dejare subido a un github, el link sera publico para que puedas descargarlo: https://github.com/1111121131/HABITUSSPA-->
 
-<!-- Suerte programador!-->
+<!-- Suerte programador!!-->
 
 
 <body class="bg-[#f7f7fb] text-stone-900">
